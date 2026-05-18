@@ -1,0 +1,51 @@
+# ============================================================================
+# .zprofile - Login Shell Setup
+# ============================================================================
+# Loaded by LOGIN shells only, BEFORE .zshrc.
+#
+# On macOS, every Terminal/iTerm window is a login shell, so this runs once
+# per terminal window. On Linux, it depends on your DE/login manager — TTY
+# logins always run it; GUI terminal emulators usually don't.
+#
+# What belongs here: setup that GUI applications (VS Code, JetBrains IDEs)
+# need when they spawn subshells, but that shouldn't pollute every script
+# you run.
+#
+# What doesn't belong: PATH manipulation. We manage PATH in .zshrc only,
+# in one place. See docs/path-management.md.
+# ============================================================================
+
+# ============================================================================
+# Homebrew Environment Variables (without modifying PATH)
+# ============================================================================
+# The standard Homebrew install snippet is:
+#
+#   eval "$(/opt/homebrew/bin/brew shellenv)"
+#
+# That single line sets HOMEBREW_PREFIX, HOMEBREW_CELLAR, HOMEBREW_REPOSITORY,
+# AND modifies PATH and MANPATH. The PATH modification is what we don't want
+# — .zshrc rebuilds PATH from scratch, and letting shellenv prepend Homebrew
+# at login time can cause subtle ordering bugs if other tools (conda, NVM)
+# later try to insert themselves between Homebrew and the rest.
+#
+# So we set the variables manually and let .zshrc handle PATH placement.
+#
+# On Apple Silicon Macs, Homebrew lives at /opt/homebrew (not /usr/local).
+# If you're on an Intel Mac, change these to /usr/local/* (or just use the
+# full eval line above and accept the PATH side-effect — it's not actually
+# harmful on Intel-only setups).
+export HOMEBREW_PREFIX="/opt/homebrew"
+export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
+export HOMEBREW_REPOSITORY="/opt/homebrew"
+
+# ============================================================================
+# Nix (multi-user install via the official installer)
+# ============================================================================
+# Conditional source: only runs if Nix is actually installed. If you don't
+# use Nix, this whole block is a silent no-op — no error, no warning.
+#
+# This sets NIX_PATH, NIX_PROFILES, and adds Nix paths to PATH. PATH
+# duplicates are deduplicated later in .zshrc via `typeset -U path`.
+if [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+  source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi

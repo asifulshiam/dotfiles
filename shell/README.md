@@ -97,7 +97,7 @@ The trimmed version preserves the opinionated bits, comments why, and points at 
 
 ## Layered dotfile-manager warning
 
-The author of this repo runs zsh *and* Home Manager (Nix) side-by-side. Home Manager generates a `~/.config/home-manager/aliases.sh` that the `zshrc` sources at the very end.
+This setup runs zsh *and* Home Manager (Nix) side-by-side. Home Manager generates a `~/.config/home-manager/aliases.sh` that the `zshrc` sources at the very end.
 
 **This is a footgun.** Whichever file is sourced *last* wins. If you have `alias ll='eza -lah'` in `zshrc` and `alias ll='eza -l'` in `aliases.sh`, your actual `ll` is the second one — even though the first looks like the canonical definition.
 
@@ -119,6 +119,10 @@ ln -s ~/dotfiles/shell/zshrc ~/.zshrc
 ln -s ~/dotfiles/shell/zshenv ~/.zshenv
 ln -s ~/dotfiles/shell/zprofile ~/.zprofile
 ln -s ~/dotfiles/shell/p10k.zsh ~/.p10k.zsh
+
+# macOS only: enable the macOS-specific aliases helper
+mkdir -p ~/.config/shell
+ln -s ~/dotfiles/shell/macos-aliases.zsh ~/.config/shell/macos-aliases.zsh
 
 # Reload
 exec zsh
@@ -142,9 +146,8 @@ If you're missing any of these, `zshrc` will print errors on startup but won't b
 
 ## What's not here
 
-- **tmux config** — author doesn't use tmux; faking it would mislead
 - **iTerm2 color schemes** — iTerm2 manages these in its own GUI/plist, not in dotfiles
 - **`fzf-tab`** — the menu-replacement plugin, considered but not adopted. If you like Oh-My-Zsh's default completion menu, leave it alone
-- **Vi keybindings** — author uses default emacs-mode keybindings; opinionated but boring choice
+- **Vi keybindings** — this repo sticks with default emacs-mode keybindings; opinionated but boring choice
 
 If you want any of these, this is the wrong dotfiles repo — but the load-order discussion in `docs/shell-load-order.md` is still useful.

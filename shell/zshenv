@@ -1,0 +1,90 @@
+# ============================================================================
+# .zshenv - Environment Variables
+# ============================================================================
+# Loaded by ALL zsh shells: interactive, non-interactive, scripts, subshells
+# spawned by GUI apps (VS Code, editors), cron jobs, login and non-login.
+#
+# Rule: keep this file MINIMAL. Only true environment variables belong here.
+# Anything that costs time (sourcing tools, building PATH, completion setup)
+# belongs in .zshrc — otherwise every `git commit` from VS Code will wait
+# for it.
+#
+# If you put PATH manipulation here, every script you ever run inherits it.
+# That's usually fine for personal machines but causes subtle bugs on shared
+# systems. PATH lives in .zshrc in this repo.
+# ============================================================================
+
+# Extended history with timestamps (works with HIST_* options in .zshrc)
+setopt EXTENDED_HISTORY
+
+# ============================================================================
+# Editor
+# ============================================================================
+# Used by git for commit messages, by `crontab -e`, by `kubectl edit`, etc.
+# `-w` makes VS Code block until the file is closed — required for editor use.
+#
+# If you don't use VS Code, replace with one of:
+#   export EDITOR="vim"
+#   export EDITOR="nvim"
+#   export EDITOR="emacs -nw"     # -nw = no-window, runs in terminal
+#   export EDITOR="hx"            # Helix
+export EDITOR="code -w"
+export VISUAL="code"
+
+# ============================================================================
+# Python
+# ============================================================================
+# Don't generate .pyc bytecode files. Stops __pycache__ directories from
+# polluting every Python project. The runtime cost on import is negligible
+# for development; in production you'd unset this.
+export PYTHONDONTWRITEBYTECODE=1
+
+# ============================================================================
+# History
+# ============================================================================
+# Generous limits. Modern disks make a 100k-line history file trivial; the
+# only cost is shell startup parsing time (sub-10ms even at this size).
+export HISTSIZE=100000
+export SAVEHIST=100000
+export HISTFILE=~/.zsh_history
+
+# ============================================================================
+# FZF defaults
+# ============================================================================
+# These apply to every fzf invocation unless overridden. The preview options
+# below assume `bat` and `eza` are installed (see packages/ section).
+#
+# --height 40% keeps fzf from taking over the whole terminal.
+# --layout=reverse puts the prompt at the top, which feels more natural for
+#   fuzzy-search workflows than the default bottom layout.
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --inline-info --preview-window=right:60%"
+
+# `fd` (modern find replacement) is faster than POSIX find for FZF's use case.
+# --hidden includes dotfiles; --follow follows symlinks; --exclude .git skips
+# the noise of git internals.
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+
+# Ctrl-T (file picker) uses the same command for consistency
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# Ctrl-T previews files with bat (syntax-highlighted, line-limited)
+export FZF_CTRL_T_OPTS="--preview 'bat --style=numbers --color=always --line-range :500 {}'"
+
+# Alt-C (directory picker) previews directory contents with eza tree view
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always {} | head -200'"
+
+# ============================================================================
+# Pager configuration
+# ============================================================================
+# Use bat as the man-page pager: syntax-highlighted man pages, with bat's
+# theme. The `col -bx` filter strips backspace overstrike that traditional
+# nroff produces, which bat would otherwise display as literal escapes.
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+
+# -R: pass through ANSI color codes (lets tools like git and bat use color
+#     even when their output is paged through less)
+# -F: quit automatically if output fits one screen (don't paginate trivially
+#     short output)
+# -X: don't clear the screen when less exits (keeps the output visible in
+#     your scrollback)
+export LESS="-RFX"
