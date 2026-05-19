@@ -139,11 +139,6 @@ exec zsh
 
 If you're missing any of these, `zshrc` will print errors on startup but won't break — the `[[ -f ... ]] && source` pattern means missing optional files are no-ops, not failures.
 
-## Tested on
-
-- macOS Sequoia 15.x, zsh 5.9 — primary target
-- Ubuntu 24.04 LTS, zsh 5.9 — most features work; macOS-only sections are guarded by `$OSTYPE` checks
-
 ## What's not here
 
 - **iTerm2 color schemes** — iTerm2 manages these in its own GUI/plist, not in dotfiles

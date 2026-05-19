@@ -1,6 +1,6 @@
 # dotfiles
 
-Opinionated **macOS + Linux** dev environment. zsh, modern CLI replacements, package managers layered intentionally, scripts for the boring parts. Battle-tested on a daily-driver M1 Pro and Linux VMs.
+Opinionated **macOS + Linux** dev environment. zsh, modern CLI replacements, package managers layered intentionally, scripts for the boring parts. Battle-tested on a daily-driver M1 Pro and a Linux Mint VM.
 
 Not a framework. Not a one-command installer. A reference set of configs and decisions you can read, understand, and adapt.
 
@@ -86,11 +86,12 @@ For the full philosophy and longer setup, start with [`docs/installation-order.m
 
 ## Tested on
 
-- macOS Tahoe (26.4.x) on Apple Silicon
-- Ubuntu 24.04 LTS (in a VM)
-- Fedora 41 (in a VM)
+| Platform | Version | Notes |
+|----------|---------|-------|
+| macOS Tahoe | 26.4.x (Apple Silicon, M1 Pro) | Primary target — daily driver. zsh 5.9 default shell. |
+| Linux Mint | 22.1 "Xia" (Cinnamon, Ubuntu 24.04 LTS base) | Secondary — tested in a VM. macOS-only sections are guarded by `$OSTYPE` checks and skipped automatically. |
 
-If something here breaks on your setup, open an issue — it's useful feedback even if I don't fix it personally.
+Ubuntu 24.04 users should find everything works (Mint shares Ubuntu's package base). Other Debian/Ubuntu derivatives and Fedora/Arch are not personally tested but the configs are written portably — if something breaks on your setup, open an issue. It's useful feedback even if I don't fix it personally.
 
 ---
 
