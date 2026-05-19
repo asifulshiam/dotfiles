@@ -1,0 +1,108 @@
+# ─────────────────────────────────────────────────────────────
+# gitconfig — opinionated git defaults
+# ─────────────────────────────────────────────────────────────
+#
+# Install: symlink this to ~/.gitconfig
+#   ln -s ~/dotfiles/git/gitconfig ~/.gitconfig
+#
+# Then EDIT the [user] section below with your name + email
+# before your first commit. Everything else works as-shipped.
+#
+# Prereqs for the full setup:
+#   - git 2.34+   (SSH signing support)
+#   - delta       (brew install git-delta / apt install git-delta)
+#   - VS Code     (or change core.editor to your editor of choice)
+
+[user]
+    # EDIT THESE TWO LINES — they show up in every commit you make.
+    name  = Your Name
+    email = your.email@example.com
+
+[init]
+    # The 'master' default branch was renamed to 'main' across the
+    # ecosystem starting ~2020. Setting this explicitly silences
+    # git's nag message on `git init` and matches GitHub's default.
+    defaultBranch = main
+
+[core]
+    # Open commit messages in VS Code, wait for the window to close
+    # before continuing. If you prefer nvim/emacs/etc, change this.
+    editor = code -w
+
+    # delta is a syntax-highlighted, side-by-side pager for diffs.
+    # Falls back to the default pager if delta isn't installed.
+    # See cli-tools/ section for delta's own config.
+    pager = delta
+
+    # Global ignore — patterns that should never be tracked anywhere
+    # (OS junk like .DS_Store, editor files, etc.). See gitignore_global.
+    excludesfile = ~/.gitignore_global
+
+# [pull]
+    # Uncomment to make `git pull` rebase by default instead of merge.
+    # Pro: keeps history linear, no "Merge branch 'main' into 'main'"
+    # commits cluttering the log when multiple people work on a branch.
+    # Con: changes the mental model — if you're used to merge-pulls,
+    # rebasing your local commits on top of upstream can feel surprising
+    # the first few times. You can also pass --rebase to a specific pull
+    # without setting this globally.
+    # rebase = true
+
+[push]
+    # First push of a new branch automatically sets the upstream tracking.
+    # Saves typing `git push -u origin <branch>` constantly. Low-controversy
+    # default — turning this on doesn't change any existing branches.
+    autoSetupRemote = true
+
+# ─────────────────────────────────────────────────────────────
+# Commit signing via SSH (NOT GPG)
+# ─────────────────────────────────────────────────────────────
+#
+# git 2.34+ can sign commits with your SSH key. Simpler than GPG:
+# you already have an SSH key for GitHub, no separate keyring to manage.
+# See README.md in this directory for the full setup walkthrough.
+
+[commit]
+    # Sign every commit. If you don't have signing set up yet, this will
+    # error — comment this line out until you've done the SSH signing
+    # setup (see README.md), then turn it back on.
+    gpgSign = true
+
+[gpg]
+    # Use SSH for signing, not GPG. This is what makes the "Verified"
+    # badge appear on GitHub once you've added the same key as a
+    # *signing key* in GitHub Settings → SSH and GPG keys.
+    format = ssh
+
+[gpg "ssh"]
+    # File listing which SSH keys are trusted for verification.
+    # Format per line: <email> <key-type> <key-base64>
+    # Example:
+    #   you@example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA...
+    # See README.md for the one-liner that generates this from your key.
+    allowedSignersFile = ~/.ssh/allowed_signers
+
+# ─────────────────────────────────────────────────────────────
+# Aliases — the small set that earns its keep
+# ─────────────────────────────────────────────────────────────
+
+[alias]
+    # `git s` — status, but short
+    s = status
+
+    # `git lg` — graph view of all branches, one line per commit
+    lg = log --graph --oneline --decorate --all
+
+    # `git ll` — recent commits with relative dates and color
+    ll = log --pretty=format:'%C(yellow)%h%Creset %C(blue)%ad%Creset %C(green)%an%Creset %s' --date=relative
+
+    # `git amend` — tack staged changes onto the last commit, keep
+    # the existing message. Useful for "oh I forgot to stage that file"
+    # moments. Don't use this on commits you've already pushed unless
+    # you know what you're doing.
+    amend = commit --amend --no-edit
+
+    # `git undo` — undo the last commit but KEEP the changes staged.
+    # Soft reset, not destructive. If you also want to unstage them,
+    # follow with `git reset HEAD`.
+    undo = reset HEAD~1 --soft
