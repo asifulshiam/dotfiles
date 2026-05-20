@@ -1,0 +1,50 @@
+# bat configuration file
+#
+# How this file gets loaded:
+#   bat auto-discovers this file at $XDG_CONFIG_HOME/bat/config
+#   (~/.config/bat/config on most systems). No environment variable
+#   needed, unlike ripgrep.
+#
+# Syntax:
+#   One flag per line. Long-form flags only. Comments start with `#`.
+#   To pass a value: use either --flag=value or --flag value.
+#
+# See `bat --help` for the full flag list.
+
+# ─────────────────────────────────────────────────────────────────────
+# Pager behavior
+# ─────────────────────────────────────────────────────────────────────
+
+# Use less as the pager, with two flags:
+#   -F  exit immediately if the content fits on one screen (so bat acts
+#       like cat for short files — no annoying pager for a 5-line config)
+#   -R  pass through ANSI color codes (without this, bat's syntax
+#       highlighting is stripped when content does go to the pager)
+--pager='less -FR'
+
+# ─────────────────────────────────────────────────────────────────────
+# Appearance
+# ─────────────────────────────────────────────────────────────────────
+
+# Theme. Run `bat --list-themes` to see all bundled options.
+# Dracula is a popular dark theme with good contrast on most terminals.
+# Other solid choices: TwoDark, OneHalfDark, Nord, Solarized (dark).
+--theme=Dracula
+
+# ─────────────────────────────────────────────────────────────────────
+# Optional additions (uncomment if you want them)
+# ─────────────────────────────────────────────────────────────────────
+
+# Show line numbers, git markers, and the file header by default.
+# bat shows these already in most invocations; this just locks them in.
+# --style=numbers,changes,header
+
+# Map specific file extensions to specific syntaxes when bat guesses wrong.
+# Example: treat .conf files as INI, .env files as shell:
+# --map-syntax='*.conf:INI'
+# --map-syntax='.env*:Bourne Again Shell (bash)'
+
+# Wrap long lines instead of truncating them (the default is 'auto' which
+# wraps in a pager and truncates in a pipe). Force one or the other if
+# the default surprises you:
+# --wrap=character

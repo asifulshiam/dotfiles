@@ -1,0 +1,93 @@
+# ripgrep configuration file
+#
+# How this file gets loaded:
+#   ripgrep does NOT auto-discover config files. You must point it here
+#   via an environment variable:
+#
+#     export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
+#
+#   Put that line in your shell's env file (zshenv for zsh, .profile for
+#   bash). Without it, rg ignores this file entirely.
+#
+# Syntax:
+#   One flag per line. Long-form flags only (--smart-case, not -S).
+#   Comments start with `#`. Blank lines are ignored.
+#   To pass a value: --max-columns=150 (use = sign, not space).
+#
+# Override on the command line:
+#   Any flag here can be overridden per-invocation. Example: if this file
+#   sets --smart-case but you want case-sensitive for one search, use
+#   rg --case-sensitive 'Pattern'.
+
+# ─────────────────────────────────────────────────────────────────────
+# Daily-driver defaults
+# ─────────────────────────────────────────────────────────────────────
+
+# Case sensitivity: lowercase pattern → case-insensitive, mixed case →
+# case-sensitive. Matches what most people actually want without having
+# to think about it.
+--smart-case
+
+# Truncate output lines that are absurdly long (minified JS, generated
+# code, log dumps). 150 is wide enough for normal code, narrow enough
+# that a single match doesn't wreck your terminal scrollback.
+--max-columns=150
+
+# When --max-columns truncates, show a preview of the match instead of
+# the whole line. Without this, truncated lines just show [Omitted].
+--max-columns-preview
+
+# Search hidden files (dotfiles) by default. Most modern projects keep
+# meaningful config in .github/, .vscode/, .config/, etc.
+--hidden
+
+# Don't search inside .git/. --hidden alone would walk into it.
+--glob=!.git/*
+
+# ─────────────────────────────────────────────────────────────────────
+# Power-user options (commented out — uncomment if you want them)
+# ─────────────────────────────────────────────────────────────────────
+
+# Show 2 lines of context around each match. Useful for code review,
+# noisy in log searches. Leave off as default; pass -C 2 when you want it.
+# --context=2
+
+# Custom file type definitions. ripgrep ships ~80 built-in types
+# (rg --type-list to see them). Add your own here if you work with
+# unusual extensions frequently.
+# --type-add=web:*.{html,css,js,jsx,ts,tsx,vue,svelte}
+# --type-add=conf:*.{conf,config,cfg,ini,toml,yaml,yml}
+
+# Override default colors. Defaults are fine for most terminals; uncomment
+# only if you have a specific colorscheme conflict (e.g., on a light theme
+# where the default yellow is unreadable).
+# --colors=match:fg:red
+# --colors=match:style:bold
+# --colors=path:fg:cyan
+# --colors=line:fg:yellow
+
+# Always follow symlinks. Off by default because symlink loops can hang
+# searches. Turn on only if your projects use symlinks intentionally
+# (e.g., monorepo with workspace links).
+# --follow
+
+# Sort results by path. Off by default for speed; ripgrep parallelizes
+# searches and emits results as they're found. Sorting forces single-
+# threaded output. Worth it for diff-friendly logs, not for interactive use.
+# --sort=path
+
+# ─────────────────────────────────────────────────────────────────────
+# Things NOT to put here (common mistakes)
+# ─────────────────────────────────────────────────────────────────────
+
+# Don't put a default search pattern here — there's no way to do that
+# anyway, but new users sometimes try. ripgrep is invoked per-search;
+# the config is for flags, not queries.
+
+# Don't put --files-with-matches or --count here as defaults — those
+# fundamentally change output format. Pass them when needed, not always.
+
+# Don't put paths or globs that match your specific projects (e.g.,
+# --glob=!node_modules/*). ripgrep respects .gitignore by default, which
+# already handles node_modules in any git repo. Use .ignore files for
+# non-git directories that need ignoring.
