@@ -1,0 +1,149 @@
+# apt-packages.txt
+#
+# Debian/Ubuntu equivalents of Brewfile.macos. Tested on Linux Mint 22.1
+# (Ubuntu 24.04 base). Names sometimes differ between Homebrew and apt
+# (notably: ripgrep vs ripgrep, fd vs fd-find, bat vs bat, etc.) — these
+# are the apt names, which is what you actually `apt install`.
+#
+# Usage:
+#   sudo apt update
+#   awk '!/^[[:space:]]*#/ && NF { sub(/#.*/, ""); print $1 }' apt-packages.txt \
+#     | xargs sudo apt install -y
+#
+# The awk pipeline (1) skips lines that are entirely comments, (2) skips blank
+# lines, (3) strips trailing inline `# ...` comments, and (4) prints only the
+# first field — the package name. A naïve `grep -vE '^(#|$)' | xargs` would
+# pass inline-commented lines to apt verbatim, which apt rejects.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# Caveats specific to apt vs Homebrew
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. Some apt packages are notably older than their Homebrew counterparts
+#    (Debian/Ubuntu LTS prioritizes stability over freshness). If you need
+#    the latest version of a specific tool, install via:
+#      - Cargo (`cargo install ripgrep`) for Rust tools
+#      - GitHub releases (download the .deb directly) for individual tools
+#      - Linuxbrew (`brew install <tool>`) for full Homebrew parity
+#    See packages/README.md for the Linuxbrew option.
+#
+# 2. Two tools install under different binary names on Debian/Ubuntu:
+#      - `fd-find` installs as `fdfind`. Add `alias fd=fdfind` to your shell.
+#      - `bat` installs as `batcat` on Ubuntu (clash with an older package).
+#        Add `alias bat=batcat`. Mint 22.1+ may not have the clash; check
+#        first with `which bat`.
+#
+# 3. Casks have no apt equivalent. iTerm2 is macOS-only; on Linux use
+#    GNOME Terminal, Alacritty, Kitty, or WezTerm. Docker Desktop on Linux
+#    is replaced by `docker-ce` (server) + docker CLI. See VMs section of
+#    main README.
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Modern CLI replacements
+# ─────────────────────────────────────────────────────────────────────────────
+
+bat               # NOTE: installs as `batcat` on Ubuntu — alias to `bat` in your shell
+eza               # available in Ubuntu 24.04+ (mint 22.1 base); older Ubuntu: install via cargo
+fd-find           # installs as `fdfind` — alias to `fd` in your shell
+ripgrep           # `rg` binary
+git-delta         # diff prettifier; package name in apt is `git-delta`
+zoxide            # available in 24.04+; older Ubuntu: install via cargo
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Search & navigation
+# ─────────────────────────────────────────────────────────────────────────────
+
+fzf
+tldr
+tree              # `tre-command` not in apt; use plain `tree` instead — close enough
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Editors & dev tools
+# ─────────────────────────────────────────────────────────────────────────────
+
+neovim
+direnv
+
+# lazygit — NOT in default Ubuntu repos as of 24.04. Install via:
+#   sudo add-apt-repository ppa:lazygit-team/release
+#   sudo apt update && sudo apt install lazygit
+# Or via Go: go install github.com/jesseduffield/lazygit@latest
+
+# yazi — NOT in default Ubuntu repos. Install via cargo:
+#   cargo install --locked yazi-fm yazi-cli
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Git & version control
+# ─────────────────────────────────────────────────────────────────────────────
+
+git
+gh                # GitHub CLI — official package, may need separate apt source. See:
+                  # https://github.com/cli/cli/blob/trunk/docs/install_linux.md
+git-lfs
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# System monitoring
+# ─────────────────────────────────────────────────────────────────────────────
+
+htop
+ncdu
+mtr-tiny          # `mtr` package is the GUI version; mtr-tiny is the CLI-only build
+nmap
+
+# procs — NOT in default Ubuntu repos. Install via cargo:
+#   cargo install procs
+# Or via GitHub releases: https://github.com/dalance/procs/releases
+
+# dust — NOT in default Ubuntu repos. Install via cargo:
+#   cargo install du-dust
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Networking & data
+# ─────────────────────────────────────────────────────────────────────────────
+
+curl
+wget
+httpie
+jq
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Build & language tooling
+# ─────────────────────────────────────────────────────────────────────────────
+
+build-essential   # gcc, make, etc. — implicit dependency on macOS via Xcode CLT
+cmake
+gnupg
+
+# nvm — NOT a package, install via the official script:
+#   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+# See node/README.md for the lazy-loading wrapper.
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Logs & misc utility
+# ─────────────────────────────────────────────────────────────────────────────
+
+lnav
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Toys (optional — personality, not productivity)
+# ─────────────────────────────────────────────────────────────────────────────
+
+neofetch
+cowsay
+fortune-mod       # apt name; provides `fortune`
+lolcat
+cmatrix
+sl
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# End of apt-packages.txt
+# ─────────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,154 @@
+# Brewfile.macos
+#
+# A curated subset of Homebrew formulae and casks for a daily-driver macOS
+# dev setup. NOT a kitchen-sink dump — every line here earns its place in
+# either a shell alias, a script, a git workflow, or a config file shipped
+# elsewhere in this repo.
+#
+# This file is the canonical Brewfile. Linux users: see packages/README.md
+# for the apt-packages.txt path (recommended) or the Linuxbrew workaround.
+#
+# Usage:
+#   brew bundle --file=Brewfile.macos
+#
+# To save your own current state as a Brewfile (for comparison):
+#   brew bundle dump --file=~/Brewfile.current
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# Tap declarations
+# ─────────────────────────────────────────────────────────────────────────────
+# (None — everything below is in homebrew/core or homebrew/cask. Custom taps
+#  add friction for adopters and we don't need any to land this list.)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Modern CLI replacements
+# ─────────────────────────────────────────────────────────────────────────────
+# These shadow or replace POSIX tools with better defaults, better output,
+# and (in most cases) faster execution. See cli-tools/README.md for the
+# per-tool teaching writeup, the Aliasing Footgun discipline, and which
+# of these get aliases vs which are invoked directly.
+
+brew "bat"          # cat replacement — syntax highlighting, line numbers, pager-aware
+brew "eza"          # ls replacement — colors, icons, git integration, tree mode
+brew "fd"           # find replacement — sane defaults, .gitignore-aware
+brew "ripgrep"      # grep replacement — faster, .gitignore-aware, better regex
+brew "git-delta"    # git diff/log/show prettifier — wired up in gitconfig
+brew "dust"         # du replacement — tree-of-disk-usage view
+brew "procs"        # ps replacement — modern columns, search, tree view
+brew "zoxide"       # cd replacement — frecency-based directory jumping
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Search & navigation
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "fzf"          # fuzzy finder — wired into shell keybindings + custom git functions
+brew "tldr"         # community-driven simplified man pages (`tldr tar`, `tldr ffmpeg`)
+brew "tre-command"  # tree replacement — `.gitignore`-aware, editor-clickable output
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Editors & dev tools
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "neovim"       # modern Vim — recommended editor (LazyVim distro suggested in repo README)
+brew "lazygit"      # TUI git frontend — staging/branching/rebasing without leaving the terminal
+brew "yazi"         # terminal file manager — modern Rust impl, async I/O, image previews
+brew "direnv"       # per-directory env vars — auto-loads `.envrc` on cd, no manual sourcing
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Git & version control
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "git"          # newer than macOS-bundled Xcode CLT git; required for SSH signing (≥ 2.34)
+brew "gh"           # GitHub CLI — auth, repo management, PR review. See git/README.md for scopes.
+brew "git-lfs"      # large-file storage — needed for repos with binary assets (datasets, models, media)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# System monitoring
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "htop"         # top replacement — colored, scrollable, tree view, kill-by-search
+brew "ncdu"         # `du -sh */` replacement — interactive disk usage explorer
+brew "mtr"          # traceroute + ping combined — diagnoses where packets are dropping
+brew "nmap"         # port scanner — quick local network audits, "is port 5432 open"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Networking & data
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "curl"         # newer than macOS-bundled — adds HTTP/3, latest TLS, better defaults
+brew "wget"         # not bundled with macOS — needed for the dozens of install scripts that assume it
+brew "httpie"       # curl with sensible defaults — `http GET api.example.com/users` just works
+brew "jq"           # JSON processor — pipe API responses through `| jq` for human-readable output
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Build & language tooling
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "cmake"        # build system generator — required by many C/C++ projects + Neovim plugin deps
+brew "gnupg"        # GPG — encryption, signing fallback if not using SSH commit signing
+brew "nvm"          # Node version manager — see node/README.md for the lazy-loading pattern
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Logs & misc utility
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "lnav"         # log file navigator — auto-detects format, SQL queries against log data, time-warp navigation
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# macOS-only
+# ─────────────────────────────────────────────────────────────────────────────
+
+brew "mas"          # Mac App Store CLI — `mas install <id>` for App Store apps in a Brewfile
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Toys (optional — personality, not productivity)
+# ─────────────────────────────────────────────────────────────────────────────
+# These are not daily drivers. They make the terminal feel like home.
+# Comment them out if you want a leaner setup. Total install size is small.
+
+brew "neofetch"     # system info screenshot — the README image staple
+brew "cowsay"       # `echo "hi" | cowsay` — pipe-through ASCII cow
+brew "fortune"      # random unix fortunes — pair with cowsay for MOTD
+brew "lolcat"       # rainbow-coloring filter — pipe anything through it
+brew "cmatrix"      # Matrix rain in the terminal
+brew "sl"           # `sl` instead of `ls` typo punishment — steam locomotive across the screen
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Casks (GUI apps installable via Homebrew)
+# ─────────────────────────────────────────────────────────────────────────────
+# Curated to general-utility apps. Project/lab-specific casks (Android Studio,
+# Flutter, LM Studio, gcloud, etc.) are intentionally not shipped here — they
+# belong in language-specific or project-specific Brewfiles, not a general
+# dev-setup repo.
+
+cask "iterm2"           # macOS terminal — see shell/ for prompt/theme configs
+cask "docker-desktop"   # Docker — needed for container workflows; alternatives: Colima, OrbStack
+cask "obsidian"         # Markdown notes / personal knowledge base
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Mac App Store apps
+# ─────────────────────────────────────────────────────────────────────────────
+# `mas` (above) is required for these. Lookup IDs via: mas search "<name>"
+#
+# Uncomment and add your own — kept commented here because App Store apps
+# are personal choices (Xcode, Things, Magnet, etc.) that vary widely.
+# Examples:
+#   mas "Xcode", id: 497799835
+#   mas "Magnet", id: 441258766
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# End of Brewfile.macos
+# ─────────────────────────────────────────────────────────────────────────────
