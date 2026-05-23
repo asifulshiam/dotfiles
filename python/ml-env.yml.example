@@ -1,0 +1,57 @@
+# ============================================================================
+# ml-env.yml — Minimal ML/data-science starter environment
+# ============================================================================
+#
+# A clean, portable conda environment for ML and data-science work. Nine
+# packages, all conda-native, all from conda-forge. No deep-learning
+# frameworks (PyTorch, TensorFlow) — those have macOS-specific install
+# paths that don't fit cleanly in a generic environment.yml. See the
+# README in this directory for the DL install pointers.
+#
+# This file was created with `conda env export --from-history`. That flag
+# is the IMPORTANT one. Without it, `conda env export` dumps the FULL
+# transitive dependency graph with exact build hashes — producing a YAML
+# that only works on the exact OS + architecture it was exported from.
+# With it, you get only the packages you explicitly installed, leaving
+# conda free to resolve their dependencies on whatever machine creates
+# the env. Cross-platform by construction.
+#
+# Create the env:
+#   conda env create -f ml-env.yml.example
+#
+# Optionally rename:
+#   conda env create -f ml-env.yml.example -n my-custom-name
+#
+# Activate:
+#   conda activate ml-env
+#
+# Update later (after editing this file):
+#   conda env update -f ml-env.yml.example --prune
+#   # --prune removes packages no longer listed
+# ============================================================================
+
+name: ml-env
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # ---- Python runtime ----
+  - python=3.11           # pinned to minor; lets conda pick the patch
+
+  # ---- Core data stack ----
+  - numpy                 # array math (every other lib depends on this)
+  - pandas                # dataframes
+  - scikit-learn          # classical ML algorithms
+
+  # ---- Visualization ----
+  - matplotlib            # the foundational plotting lib
+  - seaborn               # statistical plots built on matplotlib
+
+  # ---- Notebook / interactive ----
+  - jupyterlab            # the modern notebook UI
+  - jupyter               # the classic notebook + kernel infrastructure
+
+  # ---- Class imbalance handling ----
+  - imbalanced-learn      # SMOTE, undersampling, etc. — common ML need
