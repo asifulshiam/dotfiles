@@ -1,0 +1,245 @@
+# ============================================================================
+# Home Manager example configuration
+# ============================================================================
+#
+# Home Manager is Nix's tool for managing user-level dotfiles, packages, and
+# program configurations declaratively. One config file → reproducible setup
+# across macOS and Linux.
+#
+# This example is a STRUCTURAL SKELETON, not a copy-paste-and-run config.
+# Adapt it to your setup:
+#   1. Replace the username/email/SSH paths with yours
+#   2. Choose whether shell files are managed here or by another tool (see
+#      `programs.zsh.enable` note below)
+#   3. Uncomment program blocks as you adopt the tools they configure
+#
+# Install Home Manager:
+#   - macOS:  https://nix-community.github.io/home-manager/index.xhtml#sec-install-standalone
+#   - Linux:  same link — standalone install works on both
+#
+# Apply changes:
+#   home-manager switch
+#
+# Roll back if something breaks:
+#   home-manager generations              # list past generations
+#   /nix/store/<hash>/activate            # activate a previous one
+#
+# ============================================================================
+
+{ config, pkgs, ... }:
+
+{
+  # --------------------------------------------------------------------------
+  # User identity
+  # --------------------------------------------------------------------------
+  # These three values are required. Adjust username and homeDirectory to
+  # match your system. stateVersion pins behavior compatibility — set it
+  # to the Home Manager release you first installed, then leave it alone.
+  # --------------------------------------------------------------------------
+
+  home.username = "your-username";
+  home.homeDirectory = "/home/your-username";   # macOS: /Users/your-username
+  home.stateVersion = "24.05";
+
+  # Skip the nixpkgs release-version compatibility check.
+  # Useful when running Home Manager with a different nixpkgs channel
+  # than the one it was built against.
+  home.enableNixpkgsReleaseCheck = false;
+
+  # Let Home Manager manage itself
+  programs.home-manager.enable = true;
+
+  # ==========================================================================
+  # Git configuration (cross-platform)
+  # ==========================================================================
+  # Declaring git config in Nix means it's identical on every machine that
+  # runs this home.nix. No more "I have a different gitconfig on my laptop."
+  #
+  # The output lands at ~/.config/git/config (NOT ~/.gitconfig). If you have
+  # a stale ~/.gitconfig from before adopting Home Manager, git reads BOTH
+  # and the later-read file wins. Either delete ~/.gitconfig or migrate its
+  # contents into this block.
+  # ==========================================================================
+
+  programs.git = {
+    enable = true;
+
+    settings = {
+      user = {
+        name = "Your Name";
+        email = "you@example.com";
+        # SSH-key commit signing — see git/README.md in this repo for the
+        # one-time setup walkthrough (generate key, upload to GitHub as
+        # BOTH auth AND signing key, populate allowed_signers).
+        signingKey = "/Users/your-username/.ssh/id_ed25519";
+      };
+
+      core = {
+        editor = "code -w";       # or "nvim", "vim", "hx" — your pick
+        pager = "delta";          # syntax-highlighted diffs
+      };
+
+      init = {
+        defaultBranch = "main";
+      };
+
+      pull = {
+        rebase = true;            # see git/README.md for the tradeoff discussion
+      };
+
+      push = {
+        autoSetupRemote = true;   # `git push` works on new branches without -u
+      };
+
+      commit = {
+        gpgSign = true;           # sign every commit; Verified badge on GitHub
+      };
+
+      gpg = {
+        format = "ssh";           # use SSH key (not GPG) for signing
+        ssh = {
+          allowedSignersFile = "/Users/your-username/.ssh/allowed_signers";
+        };
+      };
+
+      alias = {
+        s = "status";
+        lg = "log --graph --oneline --decorate --all";
+        undo = "reset HEAD~1 --soft";
+        amend = "commit --amend --no-edit";
+      };
+    };
+  };
+
+  # ==========================================================================
+  # Shell management — DISABLED here on purpose
+  # ==========================================================================
+  # This example assumes shell files (.zshrc, .zshenv, .zprofile) are managed
+  # outside Home Manager — by YADM, GNU Stow, chezmoi, a bare-git repo, or
+  # plain symlinks. Setting programs.zsh.enable = true would put Home Manager
+  # in charge of ~/.zshrc, which conflicts with a separate shell-files setup.
+  #
+  # If you want Home Manager to own your shell files, set this to true AND
+  # move your shell config into the `programs.zsh.initContent` block (not
+  # shown here — see the Home Manager manual).
+  # ==========================================================================
+
+  programs.zsh.enable = false;
+
+  # ==========================================================================
+  # Aliases — written to a separate file, sourced from your shell rc
+  # ==========================================================================
+  # This is the cross-platform alias pattern: declare them once in Nix,
+  # let Home Manager write them to a file, then `source` that file from
+  # your .zshrc / .bashrc.
+  #
+  # IMPORTANT load-order note: this file gets sourced AFTER your main shell
+  # rc finishes loading. Any alias defined here OVERRIDES an earlier alias
+  # of the same name in .zshrc. See the README in this directory for the
+  # specific gotcha (the "Home Manager aliases load last and win" rule).
+  # ==========================================================================
+
+  home.file.".config/home-manager/aliases.sh".text = ''
+    # Modern CLI replacements
+    alias ls='eza --icons --group-directories-first'
+    alias ll='eza --icons --group-directories-first -l'
+    alias la='eza --icons --group-directories-first -la'
+    alias cat='bat'
+    alias find='fd'
+    alias ps='procs'
+
+    # Git shortcuts
+    alias gs='git status'
+    alias ga='git add'
+    alias gc='git commit -m'
+    alias gp='git push'
+    alias gd='git diff'
+    alias gco='git checkout'
+    alias gb='git branch'
+    alias gl='git log --oneline --graph --decorate --all'
+
+    # Safety aliases
+    alias rm='rm -i'
+    alias cp='cp -i'
+    alias mv='mv -i'
+
+    # Navigation
+    alias ...='cd ../..'
+    alias ....='cd ../../..'
+
+    # Add your own here. Project-specific aliases (cd into a frequent
+    # working directory, activate a specific virtualenv) are good
+    # candidates — they're personal but harmless if you forget them.
+  '';
+
+  # ==========================================================================
+  # Environment variables
+  # ==========================================================================
+  # These are available in any new shell session (Home Manager writes them
+  # into ~/.profile or equivalent). Set things that EVERY tool should see —
+  # not tool-specific config that belongs in that tool's own file.
+  # ==========================================================================
+
+  home.sessionVariables = {
+    EDITOR = "code -w";
+    VISUAL = "code";
+    PYTHONDONTWRITEBYTECODE = "1";   # no .pyc files cluttering your projects
+  };
+
+  # ==========================================================================
+  # Program configurations — declarative tool configs
+  # ==========================================================================
+  # Home Manager has built-in modules for common tools. Each module writes
+  # its tool's config file (e.g., ~/.config/bat/config) from these Nix
+  # settings. Adding a tool here means deleting any manual config file you
+  # had for it — Home Manager will overwrite/symlink.
+  # ==========================================================================
+
+  programs.bat = {
+    enable = true;
+    config = {
+      theme = "Dracula";
+      pager = "less -FR";
+    };
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    defaultCommand = "fd --type f --hidden --follow --exclude .git";
+  };
+
+  # ==========================================================================
+  # direnv — uncomment after installing
+  # ==========================================================================
+  # direnv auto-loads a per-directory .envrc on `cd`. With nix-direnv, that
+  # extends to loading a full Nix shell. Commented out by default so this
+  # example doesn't pull in the dependency until you opt in.
+  # ==========================================================================
+
+  # programs.direnv = {
+  #   enable = true;
+  #   enableZshIntegration = true;
+  #   nix-direnv = {
+  #     enable = true;
+  #   };
+  # };
+
+  # ==========================================================================
+  # Packages — start with ZERO
+  # ==========================================================================
+  # The temptation with Home Manager is to declare every CLI tool here.
+  # Resist it. Tools you also want on machines WITHOUT Nix (i.e., most
+  # macOS users with Homebrew, most Linux users with apt) should install
+  # via the platform package manager — see packages/ in this repo.
+  #
+  # Home Manager packages make sense for things that ARE Nix-specific
+  # (nix-direnv, niv, nix-tree, etc.) or that you genuinely want pinned
+  # across machines via Nix's reproducibility guarantees.
+  # ==========================================================================
+
+  home.packages = with pkgs; [
+    # Start empty. Add only when there's a reason to prefer Nix over
+    # Homebrew/apt for a specific tool.
+  ];
+}
