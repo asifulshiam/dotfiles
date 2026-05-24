@@ -1,0 +1,75 @@
+# Editor extensions — VS Code (2026)
+#
+# A short, opinionated set of 8 universally-useful extensions for any stack.
+# Language-specific tooling (Go, Rust, C/C++, Java, etc.) is your call — these
+# are the editor-level baseline.
+#
+# Install all at once (skips comment lines):
+#
+#     grep -v '^#' vscode-extensions.txt | grep -v '^$' \
+#         | xargs -L1 code --install-extension
+#
+# Or one-by-one from the lines below.
+
+# -----------------------------------------------------------------------------
+# Language support
+# -----------------------------------------------------------------------------
+
+# Python — installs Pylance (language server) + Python Debugger automatically
+# as dependencies. You usually don't need to install those two explicitly.
+ms-python.python
+
+# -----------------------------------------------------------------------------
+# Formatting & linting
+# -----------------------------------------------------------------------------
+
+# ESLint — JavaScript/TypeScript linting, integrates with editor diagnostics
+dbaeumer.vscode-eslint
+
+# Prettier — opinionated formatter for JS/TS/CSS/HTML/JSON/Markdown/YAML
+# Pair with `"editor.formatOnSave": true` in settings.json
+esbenp.prettier-vscode
+
+# EditorConfig — respects .editorconfig files in projects (indentation, EOL, etc.)
+# Most projects ship one; without this extension the project's settings are ignored.
+EditorConfig.EditorConfig
+
+# -----------------------------------------------------------------------------
+# Diagnostics & Git
+# -----------------------------------------------------------------------------
+
+# Error Lens — inlines diagnostics (errors, warnings) at the end of the line
+# instead of only showing them in the Problems panel or on hover.
+usernamehw.errorlens
+
+# GitLens — inline blame, file history, branch comparisons. Heavy feature set;
+# most of the value is in the gutter blame and the line-hover author/commit info.
+eamodio.gitlens
+
+# -----------------------------------------------------------------------------
+# Containers & remote dev
+# -----------------------------------------------------------------------------
+
+# Container Tools — manage Docker/Podman containers, images, compose files
+# from inside VS Code. Supersedes the older ms-azuretools.vscode-docker
+# (which is now an extension-pack wrapper around this one).
+ms-azuretools.vscode-containers
+
+# Dev Containers — open any folder inside a Docker container as a full
+# VS Code workspace. Pairs with .devcontainer/devcontainer.json in projects.
+ms-vscode-remote.remote-containers
+
+# -----------------------------------------------------------------------------
+# Extensions deliberately NOT in this list (and why)
+# -----------------------------------------------------------------------------
+#
+# - Theme / icon-pack extensions: personal preference, not productivity.
+# - GitHub Copilot / AI assistants: opinionated and account-tied. Pick yours
+#   separately (Copilot, Continue, Codeium, Cline, etc.).
+# - Language-specific tooling (rust-analyzer, gopls, clangd, etc.): install
+#   when you start working in that language. Don't pre-install for languages
+#   you don't use — they each spin up a language server in the background.
+# - Bracket Pair Colorizer / Path Intellisense: built into VS Code now.
+# - "Beautify" / language-specific formatters: use Prettier or the language's
+#   native formatter (Ruff for Python, rustfmt for Rust, gofmt for Go).
+#   One formatter per language, not three competing extensions.

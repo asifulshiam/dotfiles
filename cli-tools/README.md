@@ -49,6 +49,7 @@ ships configs that work everywhere those platforms are listed.)
 | **delta** | `git diff` pager | No (config in gitconfig) | `brew install git-delta` / `apt install git-delta` |
 | **htop** | `top` | No | `brew install htop` / `apt install htop` |
 | **procs** | `ps` | No | `brew install procs` / `cargo install procs` |
+| **VS Code extensions** | (editor tooling) | `vscode-extensions.txt` | `code --install-extension <id>` |
 
 ---
 
@@ -328,6 +329,49 @@ procs --tree        # process tree
 procs python        # filter by name (regex)
 procs --watch       # like top, but with procs's output
 ```
+
+---
+
+## VS Code — recommended extensions
+
+This section's not about a CLI tool, but editor tooling is part of the
+same daily-driver story. The repo ships a short opinionated extension
+list — 8 entries — covering the universally-useful baseline. Anything
+stack-specific (Rust, Go, C/C++, Java tooling) is your call.
+
+**File shipped:** [`vscode-extensions.txt`](vscode-extensions.txt)
+
+**The 8 in brief:**
+
+| Extension | What it does |
+|-----------|--------------|
+| `ms-python.python` | Python language support (Pylance + Debugger auto-install) |
+| `dbaeumer.vscode-eslint` | JS/TS linting |
+| `esbenp.prettier-vscode` | Multi-language formatter |
+| `EditorConfig.EditorConfig` | Respects per-project `.editorconfig` files |
+| `usernamehw.errorlens` | Inline error/warning display |
+| `eamodio.gitlens` | Inline git blame + history |
+| `ms-azuretools.vscode-containers` | Container Tools (Docker/Podman) |
+| `ms-vscode-remote.remote-containers` | Dev Containers (open folder inside container) |
+
+**Install all at once:**
+
+```bash
+grep -v '^#' vscode-extensions.txt | grep -v '^$' \
+    | xargs -L1 code --install-extension
+```
+
+**Why these 8 and not more:** the same scope discipline the CLI tools
+follow — each entry has to earn long-term retention on a universally-
+useful basis, not "I like it." Personal favorites (themes, icon packs,
+AI assistants, language-specific servers) belong in your own list, not
+a public recommendation.
+
+**A note on the Docker / Container Tools transition:** Microsoft renamed
+and re-architected the Docker extension in 2025. The old
+`ms-azuretools.vscode-docker` is now an extension-pack wrapper that
+just pulls in `ms-azuretools.vscode-containers`. Either ID works today,
+but the new one is canonical going forward and adds Podman support.
 
 ---
 
