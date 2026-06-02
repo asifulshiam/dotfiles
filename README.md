@@ -1,6 +1,6 @@
 # dotfiles
 
-Opinionated **macOS + Linux** dev environment. zsh, modern CLI replacements, package managers layered intentionally, scripts for the boring parts. Battle-tested on a daily-driver M1 Pro and a Linux Mint VM.
+Opinionated **macOS + Linux** dev environment. zsh, modern CLI replacements, package managers layered intentionally, scripts for the boring parts. Battle-tested on a daily-driver M1 Pro, with the configs validated on macOS and Linux VM guests (see Tested on).
 
 Not a framework. Not a one-command installer. A reference set of configs and decisions you can read, understand, and adapt.
 
@@ -90,10 +90,13 @@ For the full philosophy and longer setup, start with [`docs/installation-order.m
 
 | Platform | Version | Notes |
 |----------|---------|-------|
-| macOS Tahoe | 26.4.x (Apple Silicon, M1 Pro) | Primary target — daily driver. zsh 5.9 default shell. |
-| Linux Mint | 22.1 "Xia" (Cinnamon, Ubuntu 24.04 LTS base) | Secondary — tested in a VM. macOS-only sections are guarded by `$OSTYPE` checks and skipped automatically. |
+| macOS Tahoe 26 | currently 26.4.1 (Apple Silicon, M1 Pro) | Primary target — daily driver across the whole 26 line. zsh 5.9 default shell. |
+| macOS Sequoia 15 | 15.7.7 (ARM, VM guest) | Configs parse clean; `check_system.sh` runs and degrades gracefully on a stock system (reports absent tooling rather than erroring). |
+| Ubuntu | 24.04.4 LTS (aarch64, VM guest) | zsh 5.9. All shell configs parse clean; macOS-only sections are `$OSTYPE`-guarded and skipped automatically; the Brewfile Linux-derive snippet works. |
 
-Ubuntu 24.04 users should find everything works (Mint shares Ubuntu's package base). Other Debian/Ubuntu derivatives and Fedora/Arch are not personally tested but the configs are written portably — if something breaks on your setup, open an issue. It's useful feedback even if I don't fix it personally.
+The two VM guests above are **ARM (aarch64)** and were validated at the config-load + script-run level, not full daily-driver use. Ubuntu 24.04 is the base most Mint/Debian derivatives share, so those should work too. **x86_64/AMD64 Linux, Fedora, and Arch are not yet personally tested** — the configs are written portably, so if something breaks on your setup, open an issue. It's useful feedback even if I don't fix it personally.
+
+**Retest cadence:** the macOS row is re-verified on each major macOS release; the Linux rows are spot-checked when the configs change materially. Untested platforms above are the standing to-do.
 
 ---
 
