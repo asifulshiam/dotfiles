@@ -172,6 +172,8 @@ git undo     # undo last commit, keep changes staged
 
 `git lg` is the one to learn first. Running it on a multi-branch repo makes the branch topology instantly visible — far more useful than scrolling through `git log`.
 
+![git log graph view of this repo, one line per commit, showing the section-by-section build history](../assets/git/git-log-graph.png)
+
 `git amend` is the one to use carefully. It rewrites the last commit. Don't use it on commits you've already pushed to a shared branch (force-push to fix it is possible but messy).
 
 `git undo` is the safety net. Made a commit, realized you wanted to keep iterating? `git undo` puts you back to "staged changes, no commit yet" — nothing is destroyed.

@@ -4,6 +4,8 @@ Opinionated **macOS + Linux** dev environment. zsh, modern CLI replacements, pac
 
 Not a framework. Not a one-command installer. A reference set of configs and decisions you can read, understand, and adapt.
 
+![Powerlevel10k prompt showing the working directory, git branch with clean-state indicator, the active conda environment, and the time](assets/shell/p10k-prompt-conda-active.png)
+
 ---
 
 ## What's in here

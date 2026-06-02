@@ -49,6 +49,8 @@ export PATH="$HOME/bin:$PATH"
 
 A single read-only pass through your system, grouped into sections:
 
+![check_system.sh output showing the numbered PATH priority list, critical-directory existence checks, Nix Store mount status, and a storage snapshot](../assets/scripts/check-system-output.png)
+
 - **Core versions** — Python, Conda, Node, Git, Homebrew, Rust, Neovim
 - **Package counts** — Conda envs, Brew formulae, Brew casks, YADM-tracked files (if YADM is your dotfile manager), VS Code extensions
 - **Conda environments** — full list, with the active env highlighted

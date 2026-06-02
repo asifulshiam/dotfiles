@@ -58,6 +58,8 @@ ships configs that work everywhere those platforms are listed.)
 `eza` is the actively-maintained fork of `exa` (which is now archived
 and shouldn't be used in new setups — see the note at the end).
 
+![eza --tree rendering this repository's own directory structure, with color-coded directories and highlighted README files](../assets/cli-tools/eza-tree.png)
+
 **Why it's better than `ls`:**
 
 - Git status column built in — no plugin needed
@@ -87,6 +89,8 @@ Always reach for `eza` explicitly.
 The most universally-loved entry in this list. Drop-in `cat` replacement
 that recognizes ~200 languages, integrates with `less` for paging, and
 shows git modification markers.
+
+![bat displaying check_system.sh with syntax highlighting, line numbers, a filename header, and the grid gutter](../assets/cli-tools/bat-vs-cat.png)
 
 **Why it's better than `cat`:**
 
@@ -207,6 +211,8 @@ without. It's a general-purpose fuzzy finder that pipes work seamlessly
 into and out of. The shell integration gives you Ctrl-T (paste files),
 Ctrl-R (history search), Alt-C (cd to dir) — and from there you can
 build arbitrarily complex workflows.
+
+![fzf Ctrl-R reverse-history search open, showing the query, the match counter, and a highlighted selection among fuzzy-matched history entries](../assets/cli-tools/fzf-ctrlr.png)
 
 **Why it's transformative:**
 
